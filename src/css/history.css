@@ -1,0 +1,73 @@
+header {
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Photo + gradient come from .bg-image in global.css */
+.bg-image {
+  --bg-image: url(../assets/historical-statue.jpg);
+  --bg-position: center 25%;
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 8% 16vh;
+}
+
+.bg-image-content {
+  max-width: 600px;
+}
+
+.bg-image-eyebrow {
+    font-family: var(--font-primary);
+    font-weight: 300;
+  color: #d6a36a;
+  font-size: 12px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.bg-image-title {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 110px;
+  line-height: 1;
+  margin-top: 20px;
+}
+
+.bg-image-title-small {
+  display: block;
+  font-size: 38px;
+  color: #c4b6a4;
+}
+
+.bg-image-divider {
+  width: 80px;
+  height: 1px;
+  background: #d6a36a;
+  margin: 30px 0;
+}
+
+.bg-image-subtitle {
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.bg-image-dates {
+  margin-top: 30px;
+  color: #d6a36a;
+  letter-spacing: 4px;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #c4b6a4;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
