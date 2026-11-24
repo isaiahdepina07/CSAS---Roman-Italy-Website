@@ -1,5 +1,6 @@
 header {
-  position: absolute;
+  position: fixed;
+  top: 0;
   width: 100%;
   z-index: 10;
 }
@@ -8,6 +9,7 @@ header {
 .bg-image {
   --bg-image: url(../assets/historical-statue.jpg);
   --bg-position: center 25%;
+  background-attachment: fixed; /* image stays put, text scrolls over it */
   position: relative;
   height: 100vh;
   display: flex;
@@ -15,7 +17,18 @@ header {
   padding: 0 8% 16vh;
 }
 
+/* Fade the bottom of the hero into the page (scrolls with the section) */
+.bg-image::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, #171411, transparent);
+}
+
 .bg-image-content {
+  position: relative;
+  z-index: 1;
   max-width: 600px;
 }
 
@@ -60,14 +73,27 @@ header {
   letter-spacing: 4px;
 }
 
-.scroll-cue {
-  position: absolute;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
+/* Full-screen panel that slides up and replaces the hero.
+   Swap background-color for a background image later. */
+.history-timeline {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background-color: #171411;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 8% 80px;
+}
+
+/* Temporary until the real timeline is built */
+.timeline-placeholder {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d6a36a;
   color: #c4b6a4;
-  font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  text-decoration: none;
 }
