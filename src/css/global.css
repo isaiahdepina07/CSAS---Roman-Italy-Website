@@ -1,12 +1,26 @@
 @font-face {
     font-family: 'Garamond';
-    src: url(./fonts/CormorantGaramond-Italic-VariableFont_wght.ttf) format('truetype');
+    src: url(../fonts/CormorantGaramond-Italic-VariableFont_wght.ttf) format('truetype');
     font-weight: 100 900;
 }
 
+@font-face {
+    font-family: 'Manrope';
+    src: url(../fonts/Manrope-VariableFont_wght.ttf) format('truetype');
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/CormorantGaramond-VariableFont_wght.ttf')
+         format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+}
+
 :root {
-    --font-primary: 'Garamond', sans-serif;
-    --font-secondary: Arial, Helvetica, sans-serif;
+    --font-primary: 'Cormorant Garamond', serif;
+    --font-secondary: 'Manrope', Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -58,7 +72,8 @@ body {
 }
 
 .logo-text {
-    font-size: 13px;
+    font-family: var(--font-primary);
+    font-size: 17px;
     font-weight: bold;
     letter-spacing: 1px;
 }
