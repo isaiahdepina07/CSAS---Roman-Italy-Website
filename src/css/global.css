@@ -21,6 +21,8 @@
 :root {
     --font-primary: 'Cormorant Garamond', serif;
     --font-secondary: 'Manrope', Arial, Helvetica, sans-serif;
+    --font-primary: 'Garamond', serif;
+    --font-secondary: Arial, Helvetica, sans-serif;
 }
 
 * {
@@ -192,4 +194,11 @@ body {
         justify-content: center;
         gap: 20px;
     }
+}
+
+.bg-image {
+    background:
+        linear-gradient(to right, #171411 0%, transparent 75%),
+        linear-gradient(to top, #171411 0%, transparent 40%),
+        var(--bg-image) var(--bg-position, center) / cover no-repeat;
 }

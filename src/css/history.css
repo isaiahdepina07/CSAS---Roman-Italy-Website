@@ -1,0 +1,197 @@
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Photo + gradient come from .bg-image in global.css */
+.bg-image {
+  --bg-image: url(../assets/historical-statue.jpg);
+  --bg-position: center 25%;
+  background-attachment: fixed; /* image stays put, text scrolls over it */
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 8% 16vh;
+}
+
+/* Fade the bottom of the hero into the page (scrolls with the section) */
+.bg-image::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, #171411, transparent);
+}
+
+.bg-image-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.bg-image-eyebrow {
+    font-family: var(--font-primary);
+    font-weight: 300;
+  color: #d6a36a;
+  font-size: 12px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.bg-image-title {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 110px;
+  line-height: 1;
+  margin-top: 20px;
+}
+
+.bg-image-title-small {
+  display: block;
+  font-size: 38px;
+  color: #c4b6a4;
+}
+
+.bg-image-divider {
+  width: 80px;
+  height: 1px;
+  background: #d6a36a;
+  margin: 30px 0;
+}
+
+.bg-image-subtitle {
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.bg-image-dates {
+  margin-top: 30px;
+  color: #d6a36a;
+  letter-spacing: 4px;
+}
+
+/* Full-screen panel that slides up and replaces the hero.
+   Darkened Colosseum photo; the fades blend it into the sections above and below. */
+.history-timeline {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background:
+    linear-gradient(to bottom, #171411 0%, rgba(23, 20, 17, 0.55) 22%, rgba(23, 20, 17, 0.55) 70%, #171411 100%),
+    radial-gradient(ellipse at center, rgba(214, 163, 106, 0.08) 0%, transparent 70%),
+    url(../assets/colosseum.jpg) center / cover no-repeat;
+  background-color: #171411;
+  background-attachment: scroll, scroll, fixed; /* only the photo stays put */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 8% 80px;
+}
+
+/* Temporary until the real timeline is built */
+.timeline-placeholder {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d6a36a;
+  color: #c4b6a4;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ---------- Content sections (placeholders for now) ---------- */
+/* Each section sets --section-bg to its own photo (below).
+   Darker than the timeline's so the text stays easy to read. */
+.history-section {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, #171411 0%, rgba(23, 20, 17, 0.7) 25%, rgba(23, 20, 17, 0.7) 75%, #171411 100%),
+    var(--section-bg, none) center / cover no-repeat;
+  background-color: #171411;
+  background-attachment: scroll, fixed;
+  padding: 100px 8%;
+}
+
+/* Section photos from Wikimedia Commons (public domain / CC0, no credit required) */
+#overview {
+  /* Roman Forum panorama, by Janericloebe, public domain */
+  --section-bg: url(https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Roma_Foro_Romano_Panorama_001.JPG/1920px-Roma_Foro_Romano_Panorama_001.JPG);
+}
+
+#eras {
+  /* Forum of Pompeii and Mount Vesuvius, by Gary Todd, CC0 */
+  --section-bg: url(https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pompeii_Forum_%26_Mt._Vesuvius_%289809458366%29.jpg/1920px-Pompeii_Forum_%26_Mt._Vesuvius_%289809458366%29.jpg);
+}
+
+.section-eyebrow {
+  color: #d6a36a;
+  font-size: 12px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1.1;
+  margin-top: 16px;
+}
+
+.section-divider {
+  width: 80px;
+  height: 1px;
+  background: #d6a36a;
+  margin: 30px 0 50px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.era-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.era-dates {
+  color: #d6a36a;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.era-title {
+  font-family: var(--font-primary);
+  font-weight: 400;
+  font-size: 34px;
+}
+
+/* Generic dashed box - same look as .timeline-placeholder */
+.placeholder {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px dashed #d6a36a;
+  color: #c4b6a4;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.placeholder-text { min-height: 220px; }
+
+@media (max-width: 700px) {
+  .history-section { padding: 70px 16px; }
+  .section-title { font-size: 38px; }
+}
