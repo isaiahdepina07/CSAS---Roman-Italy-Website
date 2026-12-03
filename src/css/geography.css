@@ -1,300 +1,938 @@
-/* =========================================
-   GEOGRAPHY PAGE
-   ========================================= */
+/* =========================================================
+   ROMAN ITALY — GEOGRAPHY
+   ========================================================= */
 
 
-/* =========================================
-   PAGE BACKGROUND
-   ========================================= */
+/* =========================================================
+   FONTS
+   ========================================================= */
 
-body {
-    background:
-        linear-gradient(
-            rgba(23, 20, 17, 0.65),
-            rgba(23, 20, 17, 0.85)
-        ),
-        url("../assets/structure.avif")
-        center center / cover fixed no-repeat;
+@font-face {
+    font-family: "Garamond";
+    src: url("../fonts/CormorantGaramond-Italic-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 100 900;
+}
 
-    color: white;
+@font-face {
+    font-family: "Manrope";
+    src: url("../fonts/Manrope-VariableFont_wght.ttf")
+        format("truetype");
 }
 
 
-/* =========================================
-   HERO
-   ========================================= */
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
 
-.bg-image {
-    min-height: 100vh;
+:root {
+    --geography-background: #171411;
+    --geography-surface: #211c17;
+
+    --geography-accent: #d6a36a;
+    --geography-text: #f5f0e8;
+    --geography-muted: #c4b6a4;
+
+    --geography-border: rgba(214, 163, 106, 0.2);
+}
+
+
+/* =========================================================
+   GENERAL
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--geography-background);
+    color: var(--geography-text);
+
+    font-family: "Manrope", sans-serif;
+
+    overflow-x: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+}
+
+.navbar {
+    width: 100%;
 
     display: flex;
     align-items: center;
+    justify-content: space-between;
 
-    padding: 120px 10%;
+    padding: 25px 6%;
+
+    background: rgba(23, 20, 17, 0.15);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid rgba(214, 163, 106, 0.15);
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--geography-text);
+    text-decoration: none;
+}
+
+.logo-circle {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--geography-accent);
+    border-radius: 50%;
+
+    color: var(--geography-accent);
+
+    font-family: "Garamond", serif;
+    font-size: 21px;
+}
+
+.logo-text {
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+}
+
+
+/* NAV LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links > li {
+    position: relative;
+}
+
+.nav-links a {
+    color: var(--geography-text);
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    transition:
+        color 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--geography-accent);
+}
+
+
+/* =========================================================
+   DROPDOWN MENU
+   ========================================================= */
+
+.dropdown-menu {
+    position: absolute;
+
+    top: 100%;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(10px);
+
+    min-width: 180px;
+
+    padding: 15px 0;
+
+    background: rgba(23, 20, 17, 0.95);
+
+    border: 1px solid var(--geography-border);
+
+    list-style: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.dropdown-menu li {
+    margin: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+
+    padding: 10px 20px;
+
+    white-space: nowrap;
+
+    font-size: 10px;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.bg-image {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 150px 8% 16vh;
+
+    overflow: hidden;
 
     background:
         linear-gradient(
-            to right,
-            rgba(23, 20, 17, 0.95) 0%,
-            rgba(23, 20, 17, 0.55) 55%,
-            rgba(23, 20, 17, 0.15) 100%
+            90deg,
+            rgba(23, 20, 17, 0.25) 0%,
+            rgba(23, 20, 17, 0.35) 45%,
+            rgba(23, 20, 17, 0.8) 100%
         ),
-        url("../assets/structure.avif")
-        center / cover no-repeat;
+        url("../assets/geography.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
+
+
+/* Dark fade at bottom of hero */
+
+.bg-image::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 35%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(23, 20, 17, 0) 0%,
+            rgba(23, 20, 17, 0.4) 45%,
+            var(--geography-background) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* HERO CONTENT */
 
 .bg-image-content {
-    max-width: 850px;
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 950px;
 }
+
+
+/* EYEBROW */
 
 .bg-image-eyebrow {
-    color: #d6a36a;
+    margin: 0 0 20px;
 
-    font-family: var(--font-secondary);
+    color: var(--geography-accent);
 
     font-size: 12px;
+    font-weight: 600;
 
-    letter-spacing: 6px;
-
-    margin-bottom: 25px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
 }
 
+
+/* TITLE */
+
 .bg-image-title {
-    color: white;
-
-    font-family: var(--font-primary);
-
-    font-size: clamp(4rem, 9vw, 8rem);
-
-    font-weight: 500;
-
-    line-height: 0.9;
-
     margin: 0;
+
+    color: var(--geography-text);
+
+    font-family: "Garamond", Georgia, serif;
+
+    font-size: clamp(65px, 9vw, 145px);
+
+    font-weight: 400;
+
+    line-height: 0.82;
+
+    letter-spacing: -4px;
 }
 
 .bg-image-title-small {
     display: block;
 
-    color: #c4b6a4;
+    margin-bottom: 5px;
 
-    font-size: 0.38em;
+    color: var(--geography-text);
+
+    font-size: 0.42em;
 
     font-style: italic;
 
-    letter-spacing: 1px;
-
-    margin-bottom: 20px;
+    letter-spacing: 0;
 }
+
+
+/* DIVIDER */
 
 .bg-image-divider {
-    width: 100px;
-
+    width: 90px;
     height: 1px;
 
-    background: #d6a36a;
+    margin: 35px 0 25px;
 
-    margin: 40px 0;
+    background: var(--geography-accent);
 }
+
+
+/* SUBTITLE */
 
 .bg-image-subtitle {
-    max-width: 650px;
+    max-width: 620px;
 
-    color: white;
+    margin: 0;
 
-    font-family: var(--font-secondary);
+    color: var(--geography-muted);
 
-    font-size: 16px;
+    font-size: 15px;
 
-    line-height: 1.9;
-
-    margin-bottom: 35px;
+    line-height: 1.8;
 }
+
+
+/* DATES / SMALL TEXT */
 
 .bg-image-dates {
-    color: #d6a36a;
+    margin-top: 30px;
 
-    font-family: var(--font-secondary);
+    color: var(--geography-accent);
 
-    font-size: 14px;
+    font-size: 10px;
+    font-weight: 600;
 
-    letter-spacing: 6px;
+    letter-spacing: 4px;
 }
 
 
-/* =========================================
-   GEOGRAPHY SECTIONS
-   ========================================= */
+/* =========================================================
+   MAIN GEOGRAPHY SECTIONS
+   ========================================================= */
 
 .geography-section {
+    position: relative;
+
     min-height: 100vh;
 
     display: flex;
-
     align-items: center;
 
-    padding: 120px 10%;
+    padding: 130px 8%;
+
+    overflow: hidden;
+
+    background: var(--geography-background);
+}
+
+
+/* =========================================================
+   BACKGROUND IMAGE
+   ========================================================= */
+
+.geography-section::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(23, 20, 17, 0.25) 0%,
+            rgba(23, 20, 17, 0.45) 50%,
+            rgba(23, 20, 17, 0.8) 100%
+        ),
+        var(--feature-image);
+
+    background-size: cover;
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    z-index: 0;
+
+    /*
+     * Slightly zoomed so the images feel more cinematic
+     */
+    transform: scale(1.03);
+
+    transition:
+        transform 1.5s ease;
+}
+
+
+/* =========================================================
+   BOTTOM FADE
+   ========================================================= */
+
+.geography-section::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 50%;
 
     background:
-        rgba(23, 20, 17, 0.35);
+        linear-gradient(
+            to bottom,
+            rgba(23, 20, 17, 0) 0%,
+            rgba(23, 20, 17, 0.2) 20%,
+            rgba(23, 20, 17, 0.65) 65%,
+            rgba(23, 20, 17, 1) 100%
+        );
+
+    z-index: 1;
+
+    pointer-events: none;
 }
+
+
+/* =========================================================
+   TOP FADE
+   ========================================================= */
+
+/*
+   This is what makes the previous image fade
+   into the new image.
+*/
+
+.geography-section {
+    border-top: 0;
+}
+
+.geography-section:not(:first-of-type) {
+    margin-top: -1px;
+}
+
+
+/* =========================================================
+   CONTENT
+   ========================================================= */
 
 .geography-content {
+    position: relative;
+
+    z-index: 3;
+
     width: 100%;
+    max-width: 850px;
 
-    max-width: 900px;
+    margin: 0 auto;
 
-    padding: 55px;
-
-    background:
-        rgba(23, 20, 17, 0.72);
-
-    border-left: 2px solid #d6a36a;
-
-    backdrop-filter: blur(3px);
+    padding: 40px 0;
 }
 
 
-/* =========================================
-   SECTION TEXT
-   ========================================= */
+/* =========================================================
+   SECTION EYEBROW
+   ========================================================= */
 
 .section-eyebrow {
-    color: #d6a36a;
+    margin: 0 0 18px;
 
-    font-family: var(--font-secondary);
+    color: var(--geography-accent);
 
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 600;
 
-    letter-spacing: 5px;
+    letter-spacing: 4px;
 
-    margin-bottom: 15px;
+    text-transform: uppercase;
 }
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
 
 .section-title {
-    color: white;
-
-    font-family: var(--font-primary);
-
-    font-size: clamp(2.8rem, 5vw, 5rem);
-
-    font-weight: 500;
-
-    line-height: 1;
-
     margin: 0;
+
+    max-width: 850px;
+
+    color: var(--geography-text);
+
+    font-family: "Garamond", Georgia, serif;
+
+    font-size: clamp(55px, 7vw, 105px);
+
+    font-weight: 400;
+
+    line-height: 0.9;
+
+    letter-spacing: -2px;
 }
+
+
+/* =========================================================
+   SECTION DIVIDER
+   ========================================================= */
 
 .section-divider {
-    width: 70px;
-
+    width: 75px;
     height: 1px;
 
-    background: #d6a36a;
-
     margin: 30px 0;
+
+    background: var(--geography-accent);
 }
 
-.geography-content p:not(.section-eyebrow) {
-    color: #ddd5c7;
 
-    font-family: var(--font-secondary);
+/* =========================================================
+   PARAGRAPHS
+   ========================================================= */
+
+.geography-content p:not(.section-eyebrow) {
+    max-width: 760px;
+
+    color: var(--geography-muted);
 
     font-size: 15px;
 
     line-height: 1.9;
 
-    margin-bottom: 22px;
+    margin: 0 0 22px;
 }
 
 
-/* =========================================
-   MAP + IMAGES
-   ========================================= */
+/* =========================================================
+   IMAGE INSIDE SECTIONS
+   ========================================================= */
 
 .geography-image {
     display: block;
 
     width: 100%;
+    max-width: 900px;
 
-    max-width: 850px;
+    height: auto;
 
-    max-height: 600px;
+    margin: 45px auto 0;
 
-    object-fit: contain;
-
-    margin-top: 35px;
-
-    border: 1px solid rgba(214, 163, 106, 0.5);
+    border: 1px solid var(--geography-border);
 
     box-shadow:
-        0 15px 50px rgba(0, 0, 0, 0.6);
+        0 25px 70px rgba(0, 0, 0, 0.4);
+
+    position: relative;
 }
 
 
-/* =========================================
-   MOBILE
-   ========================================= */
+/* =========================================================
+   INTERACTIVE MAP
+   ========================================================= */
 
-@media (max-width: 900px) {
+.interactive-map {
+    width: 100%;
 
-    .bg-image {
-        padding: 120px 7%;
+    max-width: 1000px;
+
+    height: 600px;
+
+    margin: 50px auto 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--geography-border);
+
+    background: var(--geography-surface);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+.interactive-map iframe {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+
+/* =========================================================
+   IMAGE SETTINGS FOR EACH SECTION
+   ========================================================= */
+
+
+/* First geography section */
+#overview {
+    --feature-image: url("../assets/roman-sea.jpg");
+}
+
+
+/* Interactive map */
+#map {
+    --feature-image: url("../assets/Map_of_Roman_Italy.png");
+}
+
+
+/* Mountains */
+#mountains {
+    --feature-image: url("../assets/Appenie.jpg");
+}
+
+
+/*
+   Change these later if you have specific images
+   for these sections.
+*/
+
+#agriculture {
+    --feature-image: url("../assets/roman_farming.jpg");
+}
+
+#resources {
+    --feature-image: url("../assets/roman_crop.jpg");
+}
+
+#trade {
+    --feature-image: url("../assets/roman_port.jpg");
+}
+
+#roads {
+    --feature-image: url("../assets/roman-road.jpg");
+}
+
+#summary {
+    --feature-image: url("../assets/geography.jpg");
+}
+
+
+/* =========================================================
+   ALTERNATING IMAGE POSITION
+   ========================================================= */
+
+/*
+   This keeps the page from looking repetitive.
+*/
+
+#overview::before {
+    background-position: center;
+}
+
+#map::before {
+    background-position: center;
+}
+
+#mountains::before {
+    background-position: center;
+}
+
+#agriculture::before {
+    background-position: center right;
+}
+
+#resources::before {
+    background-position: center left;
+}
+
+#trade::before {
+    background-position: center;
+}
+
+#roads::before {
+    background-position: center right;
+}
+
+#summary::before {
+    background-position: center;
+}
+
+
+/* =========================================================
+   HOVER EFFECT
+   ========================================================= */
+
+.geography-section:hover::before {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   TEXT SELECTION
+   ========================================================= */
+
+::selection {
+    background: var(--geography-accent);
+    color: var(--geography-background);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .navbar {
+        padding: 22px 5%;
+    }
+
+    .nav-links {
+        gap: 22px;
     }
 
     .geography-section {
+        padding: 110px 7%;
+    }
+
+    .bg-image {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .section-title {
+        font-size: clamp(50px, 8vw, 85px);
+    }
+
+    .interactive-map {
+        height: 500px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .bg-image {
+        min-height: 90vh;
+
+        padding: 130px 7% 13vh;
+    }
+
+    .bg-image-title {
+        font-size: clamp(60px, 13vw, 100px);
+    }
+
+    .geography-section {
+        min-height: 90vh;
+
         padding: 100px 7%;
     }
 
     .geography-content {
-        padding: 40px;
+        padding: 20px 0;
+    }
+
+    .interactive-map {
+        height: 450px;
     }
 }
 
 
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
 @media (max-width: 600px) {
 
-    .bg-image {
-        min-height: 100vh;
+    .navbar {
+        padding: 18px 5%;
+    }
 
-        padding: 130px 6% 80px;
+    .logo-text {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .logo-circle {
+        width: 30px;
+        height: 30px;
+
+        font-size: 18px;
+    }
+
+
+    /* HERO */
+
+    .bg-image {
+        min-height: 85vh;
+
+        padding:
+            120px 6% 12vh;
+
+        background-position: center;
+    }
+
+    .bg-image-eyebrow {
+        font-size: 10px;
+
+        letter-spacing: 4px;
     }
 
     .bg-image-title {
-        font-size: 4rem;
-    }
+        font-size: clamp(52px, 16vw, 80px);
 
-    .bg-image-title-small {
-        font-size: 1.5rem;
+        letter-spacing: -2px;
     }
 
     .bg-image-subtitle {
-        font-size: 14px;
+        font-size: 13px;
+
+        line-height: 1.7;
     }
 
     .bg-image-dates {
-        font-size: 11px;
+        font-size: 9px;
 
         letter-spacing: 3px;
     }
 
+
+    /* SECTIONS */
+
     .geography-section {
-        padding: 90px 5%;
+        min-height: 85vh;
+
+        padding: 90px 6%;
     }
 
-    .geography-content {
-        padding: 30px 25px;
+    .geography-section::after {
+        height: 45%;
+    }
+
+    .section-eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 3px;
     }
 
     .section-title {
-        font-size: 3rem;
+        font-size: clamp(45px, 14vw, 70px);
+
+        letter-spacing: -1px;
     }
 
     .geography-content p:not(.section-eyebrow) {
         font-size: 14px;
+
+        line-height: 1.8;
     }
 
+
+    /* MAP */
+
+    .interactive-map {
+        height: 400px;
+
+        margin-top: 35px;
+    }
+
+
+    /* IMAGE */
+
     .geography-image {
-        max-height: 400px;
+        margin-top: 30px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .bg-image-title {
+        font-size: 50px;
+    }
+
+    .section-title {
+        font-size: 43px;
+    }
+
+    .interactive-map {
+        height: 350px;
     }
 }
