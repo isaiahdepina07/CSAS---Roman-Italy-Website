@@ -89,9 +89,6 @@ header {
 .title-secondary {
     display: block;
     margin-left: 8%;
-
-    color: transparent;
-    -webkit-text-stroke: 1.5px #e1d8cc;
 }
 
 /* =========================
