@@ -91,17 +91,6 @@ header {
   padding: 120px 8% 80px;
 }
 
-/* Temporary until the real timeline is built */
-.timeline-placeholder {
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px dashed #d6a36a;
-  color: #c4b6a4;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
 
 /* ---------- Content sections (placeholders for now) ---------- */
 /* Each section sets --section-bg to its own photo (below).
@@ -174,24 +163,37 @@ header {
   font-size: 34px;
 }
 
-/* Generic dashed box - same look as .timeline-placeholder */
-.placeholder {
-  min-height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-  border: 1px dashed #d6a36a;
-  color: #c4b6a4;
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-
 .placeholder-text { min-height: 220px; }
 
 @media (max-width: 700px) {
   .history-section { padding: 70px 16px; }
   .section-title { font-size: 38px; }
+}
+
+/* ---------- Written content ---------- */
+.section-text {
+  max-width: 720px;
+}
+
+.section-text p {
+  line-height: 1.8;
+  color: #e6ddd0;
+  margin-bottom: 20px;
+}
+
+/* Cards get a dark panel so text stays readable over the photos */
+.era-card {
+  padding: 28px;
+  background: rgba(23, 20, 17, 0.65);
+  border-top: 1px solid #d6a36a;
+}
+
+.era-card p:not(.era-dates) {
+  line-height: 1.7;
+  color: #e6ddd0;
+  font-size: 15px;
+}
+
+.history-section a {
+  color: #d6a36a;
 }
