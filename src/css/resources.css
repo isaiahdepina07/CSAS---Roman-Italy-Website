@@ -1,0 +1,224 @@
+
+/* ==============================
+   Page Variables
+============================== */
+
+:root {
+    --resources-background: #171411;
+    --resources-surface: #211c17;
+    --resources-accent: #d6a36a;
+    --resources-text: #f5f0e8;
+    --resources-muted: #c4b6a4;
+    --resources-border: rgba(214, 163, 106, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--resources-background);
+    color: var(--resources-text);
+}
+
+
+/* ==============================
+   Navigation
+============================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.navbar {
+    background: rgba(23, 20, 17, 0.9);
+    backdrop-filter: blur(12px);
+}
+
+
+/* ==============================
+   Main Page Layout
+============================== */
+
+.resources-page {
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 150px 40px 100px;
+}
+
+
+/* ==============================
+   Page Heading
+============================== */
+
+.resources-heading {
+    margin-bottom: 65px;
+}
+
+.resources-eyebrow {
+    color: var(--resources-accent);
+
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.resources-heading h1 {
+    font-family: var(--font-primary, Georgia), serif;
+    font-size: clamp(48px, 7vw, 85px);
+    font-weight: 400;
+
+    margin: 15px 0;
+    line-height: 1.1;
+}
+
+.resources-divider {
+    width: 80px;
+    height: 1px;
+
+    background: var(--resources-accent);
+
+    margin: 25px 0;
+}
+
+.resources-heading > p:last-child {
+    max-width: 700px;
+
+    color: var(--resources-muted);
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   Content Sections
+============================== */
+
+.resources-section {
+    padding: 35px 0;
+    border-top: 1px solid var(--resources-border);
+}
+
+.resources-section h2 {
+    font-family: var(--font-primary, Georgia), serif;
+    font-size: 36px;
+    font-weight: 400;
+
+    color: var(--resources-accent);
+
+    margin: 0 0 25px;
+}
+
+.resources-section p {
+    color: var(--resources-muted);
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin: 0 0 20px;
+}
+
+
+/* ==============================
+   Works Cited Entries
+============================== */
+
+.citation {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(214, 163, 106, 0.08);
+}
+
+.citation:last-child {
+    border-bottom: none;
+}
+
+.citation p {
+    margin-bottom: 8px;
+}
+
+.citation a {
+    color: var(--resources-accent);
+
+    font-size: 14px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color 0.2s ease;
+}
+
+.citation a:hover {
+    color: var(--resources-text);
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   Digital Tools Grid
+============================== */
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.tool-card {
+    padding: 25px;
+
+    background: var(--resources-surface);
+    border: 1px solid var(--resources-border);
+}
+
+.tool-card h3 {
+    font-family: var(--font-primary, Georgia), serif;
+    font-size: 27px;
+    font-weight: 400;
+
+    color: var(--resources-text);
+
+    margin: 0 0 12px;
+}
+
+.tool-card p {
+    font-size: 14px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 600px) {
+
+    .resources-page {
+        padding: 120px 6% 60px;
+    }
+
+    .resources-heading {
+        margin-bottom: 40px;
+    }
+
+    .resources-section h2 {
+        font-size: 30px;
+    }
+
+    .resources-section p {
+        font-size: 15px;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
