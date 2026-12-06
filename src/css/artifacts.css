@@ -1,0 +1,668 @@
+
+/* ==============================
+   Page Variables
+============================== */
+
+:root {
+    --artifact-background: #171411;
+    --artifact-surface: #211c17;
+    --artifact-accent: #d6a36a;
+    --artifact-text: #f5f0e8;
+    --artifact-muted: #c4b6a4;
+    --artifact-border: rgba(214, 163, 106, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--artifact-background);
+    color: var(--artifact-text);
+}
+
+
+/* ==============================
+   Navbar
+============================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: transparent;
+}
+
+.navbar {
+    background: rgba(23, 20, 17, 0.15);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+/* ==============================
+   Hero Section
+============================== */
+
+.artifacts-hero {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(15, 12, 9, 0.85),
+            rgba(15, 12, 9, 0.15)
+        ),
+        linear-gradient(
+            to top,
+            #171411 0%,
+            transparent 50%
+        ),
+        url("../assets/papyrus-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 150px 8% 16vh;
+}
+
+.bg-image-content {
+    max-width: 1100px;
+}
+
+.bg-image-eyebrow {
+    color: var(--artifact-accent);
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.bg-image-title {
+    font-family: var(--font-primary, Georgia);
+    font-size: clamp(65px, 9vw, 140px);
+    font-weight: 400;
+    line-height: 0.95;
+    margin: 0;
+}
+
+.bg-image-title-small {
+    display: block;
+    font-size: 0.35em;
+    color: var(--artifact-muted);
+    margin-bottom: 20px;
+}
+
+.bg-image-divider {
+    width: 90px;
+    height: 1px;
+    background: var(--artifact-accent);
+    margin: 30px 0;
+}
+
+.bg-image-subtitle {
+    max-width: 600px;
+    color: var(--artifact-muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.bg-image-dates {
+    color: var(--artifact-accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 30px;
+}
+
+
+/* ==============================
+   Shared Section Styles
+============================== */
+
+.section-heading {
+    max-width: 800px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-eyebrow {
+    color: var(--artifact-accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 0 0 15px;
+}
+
+.section-title {
+    font-family: var(--font-primary, Georgia);
+    font-size: clamp(40px, 5vw, 70px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.section-divider {
+    width: 70px;
+    height: 1px;
+    background: var(--artifact-accent);
+    margin: 25px 0;
+}
+
+.section-heading .section-divider {
+    margin: 25px auto;
+}
+
+.section-description {
+    color: var(--artifact-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.small-divider {
+    width: 35px;
+    height: 1px;
+    background: var(--artifact-accent);
+    margin: 18px 0;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    color: var(--artifact-text);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   Discovery Section
+============================== */
+
+.discovery-section {
+    padding: 100px 8%;
+}
+
+.discovery-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.discovery-image {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+    border: 1px solid var(--artifact-border);
+}
+
+.discovery-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discovery-content p:not(.section-eyebrow) {
+    color: var(--artifact-muted);
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   Artifact Facts
+============================== */
+
+.artifact-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    margin-top: 70px;
+    padding: 35px 0;
+
+    border-top: 1px solid var(--artifact-border);
+    border-bottom: 1px solid var(--artifact-border);
+}
+
+.artifact-fact {
+    text-align: center;
+    padding: 15px;
+    border-right: 1px solid var(--artifact-border);
+}
+
+.artifact-fact:last-child {
+    border-right: none;
+}
+
+.artifact-fact h3 {
+    font-family: var(--font-primary, Georgia);
+    color: var(--artifact-accent);
+    font-size: clamp(35px, 5vw, 60px);
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.artifact-fact span {
+    color: var(--artifact-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* ==============================
+   Preservation Section
+============================== */
+
+.preservation-section {
+    padding: 100px 8%;
+    background: #1d1915;
+
+    border-top: 1px solid var(--artifact-border);
+    border-bottom: 1px solid var(--artifact-border);
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.comparison-card {
+    overflow: hidden;
+    background: var(--artifact-background);
+    border: 1px solid var(--artifact-border);
+
+    transition: border-color 0.3s ease;
+}
+
+.comparison-card:hover {
+    border-color: var(--artifact-accent);
+}
+
+.comparison-image {
+    position: relative;
+    height: 350px;
+    overflow: hidden;
+}
+
+.comparison-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.comparison-card:hover img {
+    transform: scale(1.04);
+}
+
+.comparison-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+
+    background: rgba(23, 20, 17, 0.85);
+    color: var(--artifact-accent);
+
+    border: 1px solid var(--artifact-border);
+    padding: 12px 18px;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.comparison-content {
+    padding: 30px;
+}
+
+.comparison-content h3 {
+    font-family: var(--font-primary, Georgia);
+    font-size: 36px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.comparison-content p {
+    color: var(--artifact-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ==============================
+   Technology Section
+============================== */
+
+.technology-section {
+    padding: 100px 8%;
+}
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.technology-card {
+    overflow: hidden;
+    background: var(--artifact-surface);
+    border: 1px solid var(--artifact-border);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.technology-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--artifact-accent);
+}
+
+.technology-image {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    background: #100e0c;
+}
+
+.technology-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.step-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background: rgba(23, 20, 17, 0.85);
+    color: var(--artifact-accent);
+
+    padding: 10px 15px;
+    border: 1px solid var(--artifact-border);
+
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.technology-content {
+    padding: 30px;
+}
+
+.technology-label {
+    color: var(--artifact-accent);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+}
+
+.technology-content h3 {
+    font-family: var(--font-primary, Georgia);
+    font-size: 35px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.technology-content p:not(.technology-label) {
+    color: var(--artifact-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ==============================
+   Research Breakthrough
+============================== */
+
+.research-breakthrough {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    margin-top: 70px;
+    background: var(--artifact-surface);
+    border: 1px solid var(--artifact-border);
+}
+
+.breakthrough-image {
+    height: 100%;
+    min-height: 350px;
+    overflow: hidden;
+    background: #100e0c;
+}
+
+.breakthrough-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.breakthrough-content {
+    padding: 45px;
+}
+
+.breakthrough-content h3 {
+    font-family: var(--font-primary, Georgia);
+    font-size: clamp(30px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.breakthrough-content p:not(.section-eyebrow) {
+    color: var(--artifact-muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* ==============================
+   Funding / Fun Fact Section
+============================== */
+
+.funding-section {
+    padding: 110px 8%;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(214, 163, 106, 0.10),
+            transparent 70%
+        ),
+        #1d1915;
+
+    border-top: 1px solid var(--artifact-border);
+}
+
+.funding-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.funding-content .section-divider {
+    margin: 25px auto;
+}
+
+.funding-intro {
+    max-width: 650px;
+    margin: 0 auto;
+
+    color: var(--artifact-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.funding-amount {
+    font-family: var(--font-primary, Georgia);
+    font-size: clamp(55px, 10vw, 130px);
+    font-weight: 400;
+    line-height: 1;
+
+    color: var(--artifact-accent);
+    margin-top: 45px;
+}
+
+.funding-label {
+    color: var(--artifact-muted);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin: 20px 0 40px;
+}
+
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 1100px) {
+
+    .technology-content {
+        padding: 25px;
+    }
+
+    .technology-content h3 {
+        font-size: 30px;
+    }
+
+    .technology-image {
+        height: 240px;
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .artifacts-hero {
+        background-attachment: scroll;
+    }
+
+    .discovery-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .discovery-image {
+        height: 400px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technology-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .technology-image {
+        height: 350px;
+    }
+
+    .research-breakthrough {
+        grid-template-columns: 1fr;
+    }
+
+    .breakthrough-image {
+        height: 350px;
+        min-height: 0;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .artifacts-hero {
+        padding: 120px 6% 12vh;
+    }
+
+    .bg-image-title {
+        font-size: clamp(45px, 11vw, 65px);
+    }
+
+    .discovery-section,
+    .preservation-section,
+    .technology-section,
+    .funding-section {
+        padding: 70px 6%;
+    }
+
+    .discovery-image {
+        height: 300px;
+    }
+
+    .artifact-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .artifact-fact {
+        border-right: none;
+        border-bottom: 1px solid var(--artifact-border);
+        padding: 25px;
+    }
+
+    .artifact-fact:last-child {
+        border-bottom: none;
+    }
+
+    .comparison-image,
+    .technology-image,
+    .breakthrough-image {
+        height: 250px;
+    }
+
+    .comparison-content,
+    .technology-content,
+    .breakthrough-content {
+        padding: 25px;
+    }
+
+    .funding-label {
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .comparison-card,
+    .comparison-image img,
+    .technology-card,
+    .funding-button {
+        transition: none;
+    }
+
+    .comparison-card:hover img,
+    .technology-card:hover {
+        transform: none;
+    }
+
+}
