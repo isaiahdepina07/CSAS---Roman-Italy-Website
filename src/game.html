@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gladiator | WHAM</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/game.css">
+
+    <script src="/src/js/game.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =========================
+         Navigation
+    ========================== -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-circle">W</span>
+                <span class="logo-text">WHAM</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li class="dropdown">
+                    <a href="#discover">DISCOVER</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="history.html">History</a></li>
+                        <li><a href="geography.html">Geography</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#monuments">MONUMENTS</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="sites.html">Major Sites</a></li>
+                        <li><a href="building.html">Famous Building</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#culture">CULTURE</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="artifacts.html">Artifacts</a></li>
+                        <li><a href="#personality">Historical Figure</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#explore">EXPLORE</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="game.html">Game Concept</a></li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#more">MORE</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#ethics">Ethics</a></li>
+                        <li><a href="#sources">Works Cited</a></li>
+                        <li><a href="#ai">AI Reflection</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="game-page">
+
+        <!-- =========================
+             Hero Section
+        ========================== -->
+
+        <section class="game-hero">
+
+            <div>
+
+                <p class="game-eyebrow">
+                    WHAM — GAME CONCEPT
+                </p>
+
+                <h1>
+                    GLADIATOR
+                    <span>Forge Your Legend</span>
+                </h1>
+
+                <div class="game-line"></div>
+
+                <p>
+                    Choose your equipment. Create your fighter.
+                    Step into the world of ancient Rome.
+                </p>
+
+                <a class="game-button" href="#builder">
+                    Build Your Gladiator ↓
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             Character Customization
+        ========================== -->
+
+        <section id="builder" class="game-section">
+
+            <div class="game-heading">
+
+                <p class="game-eyebrow">
+                    01 — Character Customization
+                </p>
+
+                <h2>Enter the Armory</h2>
+
+                <p>
+                    Choose a historical gladiator class or create
+                    your own combination of Roman equipment.
+                </p>
+
+            </div>
+
+            <div class="game-builder">
+
+                <!-- Character Preview -->
+
+                <div class="game-portrait">
+
+                    <p class="game-eyebrow">
+                        Class Preview
+                    </p>
+
+                    <div id="character-preview"
+                        class="character-preview"
+                        role="img"
+                        aria-label="Customized gladiator">
+                    </div>
+
+                    <h3 id="portrait-name">Murmillo</h3>
+
+                    <p id="class-description"></p>
+
+                    <small>
+                        Your gladiator's appearance updates as you
+                        customize your weapons and armor.
+                    </small>
+
+                </div>
+
+
+                <!-- Customization Controls -->
+
+                <div class="game-controls">
+
+                    <label for="fighter-name">
+                        Gladiator Name
+                    </label>
+
+                    <input id="fighter-name"
+                           maxlength="40"
+                           placeholder="Name your gladiator"
+                           value="Maximus">
+
+                    <p class="game-eyebrow">
+                        Choose a Class
+                    </p>
+
+                    <div id="class-options"
+                         class="game-options">
+                    </div>
+
+                    <p class="game-eyebrow">
+                        Customize Equipment
+                    </p>
+
+                    <div id="category-options"
+                         class="game-options"
+                         role="group"
+                         aria-label="Equipment categories">
+                    </div>
+
+                    <div id="equipment-options"
+                         class="equipment-grid">
+                    </div>
+
+                    <div class="equipment-description"
+                         aria-live="polite">
+
+                        <h3 id="item-name"></h3>
+
+                        <p id="item-description"></p>
+
+                    </div>
+
+                    <div class="game-actions">
+
+                        <button id="randomize" type="button">
+                            Randomize
+                        </button>
+
+                        <button id="reset" type="button">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Current Equipment Loadout -->
+
+                <div class="game-loadout">
+
+                    <p class="game-eyebrow">
+                        Current Loadout
+                    </p>
+
+                    <div id="loadout"
+                         class="loadout-grid">
+                    </div>
+
+                    <p id="accuracy-note"
+                       aria-live="polite">
+                    </p>
+
+                    <button class="game-button"
+                            id="finish"
+                            type="button">
+                        Finalize Gladiator
+                    </button>
+
+                    <div id="result"
+                         hidden
+                         aria-live="polite">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="game-credit">
+                Equipment symbols are stylized AI-assisted
+                SVG game artwork, not photographs of
+                archaeological artifacts.
+            </p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,562 @@
+
+/* ==============================
+   Page Variables
+============================== */
+
+:root {
+    --game-bg: #171411;
+    --game-panel: #211c17;
+    --game-gold: #d6a36a;
+    --game-text: #f5f0e8;
+    --game-muted: #c4b6a4;
+    --game-border: rgba(214, 163, 106, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--game-bg);
+    color: var(--game-text);
+}
+
+
+/* ==============================
+   Navigation
+============================== */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: transparent;
+}
+
+.navbar {
+    background: rgba(23, 20, 17, 0.2);
+    backdrop-filter: blur(12px);
+}
+
+
+/* ==============================
+   Shared Styles
+============================== */
+
+.game-page {
+    color: var(--game-text);
+}
+
+.game-page h1,
+.game-page h2,
+.game-page h3 {
+    font-family: var(--font-primary, Georgia), serif;
+    font-weight: 400;
+    margin: 0;
+}
+
+.game-eyebrow,
+.game-controls label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--game-gold);
+    text-transform: uppercase;
+}
+
+.game-line {
+    width: 80px;
+    height: 1px;
+    background: var(--game-gold);
+    margin: 28px 0;
+}
+
+.game-page button,
+.game-button {
+    font: inherit;
+    cursor: pointer;
+
+    border: 1px solid var(--game-border);
+    background: #29221b;
+    color: var(--game-text);
+
+    padding: 12px 16px;
+    text-decoration: none;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.game-button,
+.game-page button.game-button {
+    display: inline-block;
+
+    background: var(--game-gold);
+    color: #171411;
+    border: 1px solid var(--game-gold);
+
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+.game-page button:hover,
+.game-button:hover {
+    border-color: var(--game-gold);
+    background: #443426;
+    color: var(--game-text);
+}
+
+.game-page :focus-visible {
+    outline: 2px solid var(--game-gold);
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   Hero Section
+============================== */
+
+.game-hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding: 150px 8% 14vh;
+
+    background:
+        linear-gradient(
+            90deg,
+            #171411dc,
+            transparent
+        ),
+        linear-gradient(
+            0deg,
+            #171411,
+            transparent 65%
+        ),
+        url("../assets/colosseum2.jpg") center / cover no-repeat;
+}
+
+.game-hero h1 {
+    font-size: clamp(48px, 10vw, 140px);
+    line-height: 0.95;
+}
+
+.game-hero h1 span {
+    display: block;
+
+    font-size: 0.43em;
+    color: var(--game-gold);
+
+    margin-top: 18px;
+}
+
+.game-hero p:not(.game-eyebrow) {
+    max-width: 580px;
+
+    color: var(--game-muted);
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+
+/* ==============================
+   Section Headings
+============================== */
+
+.game-section {
+    padding: 90px 8%;
+    scroll-margin-top: 70px;
+}
+
+.game-heading {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 45px;
+}
+
+.game-heading h2 {
+    font-size: clamp(38px, 5vw, 68px);
+}
+
+.game-heading > p:last-child,
+.game-portrait p:not(.game-eyebrow),
+.game-vision p {
+    color: var(--game-muted);
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   Gladiator Builder Layout
+============================== */
+
+.game-builder {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    border: 1px solid var(--game-border);
+    background: var(--game-panel);
+}
+
+
+/* ==============================
+   Character Preview
+============================== */
+
+.game-portrait {
+    padding: 28px;
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #493728,
+        #171411 75%
+    );
+
+    border-right: 1px solid var(--game-border);
+}
+
+.game-portrait img {
+    display: block;
+
+    width: 100%;
+    height: 440px;
+
+    object-fit: contain;
+}
+
+.game-portrait h3 {
+    font-size: 38px;
+    color: var(--game-gold);
+}
+
+.game-portrait small,
+.game-credit {
+    color: var(--game-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   Customization Controls
+============================== */
+
+.game-controls {
+    padding: 30px;
+    min-width: 0;
+}
+
+.game-controls input {
+    display: block;
+
+    width: 100%;
+    margin: 12px 0 24px;
+    padding: 13px;
+
+    background: #171411;
+    border: 1px solid var(--game-border);
+    color: var(--game-text);
+
+    font: inherit;
+}
+
+.game-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 12px 0 24px;
+}
+
+.game-page button.selected {
+    border-color: var(--game-gold);
+    background: #493728;
+    color: var(--game-gold);
+}
+
+
+/* ==============================
+   Equipment Cards
+============================== */
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.game-page .equipment-card {
+    padding: 10px 5px;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.equipment-card svg {
+    width: 100%;
+    max-width: 100px;
+    height: 85px;
+}
+
+.equipment-description {
+    min-height: 120px;
+    padding: 20px 0;
+}
+
+.equipment-description h3 {
+    font-size: 26px;
+    color: var(--game-gold);
+}
+
+.equipment-description p {
+    color: var(--game-muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* ==============================
+   Current Loadout
+============================== */
+
+.game-loadout {
+    grid-column: 1 / -1;
+
+    padding: 28px;
+
+    border-top: 1px solid var(--game-border);
+}
+
+.loadout-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.loadout-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #171411;
+    border: 1px solid var(--game-border);
+
+    padding: 12px;
+    min-width: 0;
+}
+
+.loadout-item svg {
+    width: 48px;
+    flex-shrink: 0;
+}
+
+.loadout-item small {
+    display: block;
+
+    color: var(--game-muted);
+    font-size: 10px;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.loadout-item strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#accuracy-note {
+    font-size: 13px;
+    color: var(--game-muted);
+}
+
+
+/* ==============================
+   Finalized Gladiator
+============================== */
+
+#result {
+    margin-top: 20px;
+    padding: 20px;
+
+    border: 1px solid var(--game-gold);
+
+    line-height: 1.7;
+}
+
+#result h3 {
+    font-size: 30px;
+    color: var(--game-gold);
+}
+
+.game-credit {
+    text-align: center;
+    max-width: 900px;
+    margin: 24px auto 0;
+}
+
+
+/* ==============================
+   Game Vision Section
+============================== */
+
+.game-vision {
+    background: #1d1915;
+    border-top: 1px solid var(--game-border);
+}
+
+.vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.vision-grid article {
+    padding: 28px;
+
+    border: 1px solid var(--game-border);
+    background: var(--game-panel);
+}
+
+.vision-grid span {
+    color: var(--game-gold);
+    font-size: 13px;
+}
+
+.vision-grid h3 {
+    font-size: 34px;
+    margin-top: 12px;
+}
+
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 850px) {
+
+    .game-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .loadout-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vision-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .game-section {
+        padding: 60px 5%;
+    }
+
+    .game-controls,
+    .game-loadout {
+        padding: 16px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .loadout-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .game-portrait img {
+        height: 280px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .game-page * {
+        transition: none !important;
+    }
+
+}
+
+
+/* ==============================
+   Live SVG Character Preview
+============================== */
+
+.character-preview {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 480px;
+
+    margin: 15px 0 25px;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(214, 163, 106, 0.08),
+        transparent 75%
+    );
+}
+
+.character-preview svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 400px;
+
+    filter: drop-shadow(
+        0 15px 20px rgba(0, 0, 0, 0.35)
+    );
+}
+
+@media (max-width: 850px) {
+
+    .character-preview {
+        height: 420px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .character-preview {
+        height: 340px;
+    }
+
+}
