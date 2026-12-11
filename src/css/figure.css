@@ -64,7 +64,7 @@ header {
         url("../assets/julius-caesar-hero.jpg");
 
     background-size: cover;
-    background-position: center;
+    background-position: center 10%;
     background-attachment: fixed;
 
     display: flex;
@@ -75,10 +75,6 @@ header {
 
 .figure-hero-content {
     max-width: 1000px;
-}
-
-.figure-hero {
-    background-position: center 10%;
 }
 
 .figure-eyebrow {
@@ -553,70 +549,49 @@ header {
     padding: 110px 8%;
 }
 
+/* Outer Container */
+
 .thinglink-container {
     max-width: 1150px;
     margin: 0 auto;
 
-    padding: 15px;
+    padding: 20px;
 
     background: var(--figure-surface);
     border: 1px solid var(--figure-border);
-}
-
-.thinglink-placeholder {
-    width: 100%;
-    min-height: 550px;
 
     display: flex;
-    align-items: center;
     justify-content: center;
-
-    background:
-        linear-gradient(
-            rgba(23, 20, 17, 0.88),
-            rgba(23, 20, 17, 0.88)
-        ),
-        url("../assets/julius-caesar-hero.jpg");
-
-    background-size: cover;
-    background-position: center;
-
-    border: 1px dashed rgba(214, 163, 106, 0.4);
+    align-items: center;
 }
 
-.thinglink-placeholder-content {
-    text-align: center;
-    padding: 30px;
+/* Responsive Embed Wrapper */
+
+.thinglink-embed {
+    position: relative;
+
+    width: 100%;
+    max-width: 784px;
+
+    aspect-ratio: 784 / 1023;
+
+    overflow: hidden;
+    background: #171411;
 }
 
-.thinglink-icon {
-    color: var(--figure-accent);
-    font-size: 45px;
-}
+/* Actual ThingLink iframe */
 
-.thinglink-placeholder h3 {
-    font-family: var(--font-primary, Georgia);
-    font-size: 38px;
-    font-weight: 400;
-    margin: 20px 0 10px;
-}
+.thinglink-embed iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
 
-.thinglink-placeholder p {
-    color: var(--figure-muted);
-    font-size: 15px;
-    line-height: 1.8;
-}
+    display: block;
 
-.thinglink-instruction {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 20px;
+    width: 100%;
+    height: 100%;
 
-    color: var(--figure-accent);
-    border: 1px solid var(--figure-border);
-
-    font-size: 10px;
-    letter-spacing: 3px;
+    border: none;
 }
 
 
@@ -705,6 +680,7 @@ header {
 
 }
 
+
 @media (max-width: 850px) {
 
     .figure-hero {
@@ -735,11 +711,12 @@ header {
         max-width: 500px;
     }
 
-    .thinglink-placeholder {
-        min-height: 450px;
+    .thinglink-container {
+        padding: 12px;
     }
 
 }
+
 
 @media (max-width: 600px) {
 
@@ -809,19 +786,16 @@ header {
         padding: 8px;
     }
 
-    .thinglink-placeholder {
-        min-height: 350px;
-    }
-
-    .thinglink-placeholder h3 {
-        font-size: 30px;
-    }
-
     .figure-source-links {
         grid-template-columns: 1fr;
     }
 
 }
+
+
+/* ==============================
+   Reduced Motion
+============================== */
 
 @media (prefers-reduced-motion: reduce) {
 
